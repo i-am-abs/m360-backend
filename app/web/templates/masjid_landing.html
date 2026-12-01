@@ -52,8 +52,9 @@
   // to the store. The Play URL carries the deferred referrer so a fresh
   // install still lands on this masjid's PDP.
   if (IS_ANDROID) {
+    var target = "/m/" + MASJID_ID + (location.search || "");
     window.location.replace(
-      "intent://" + SHARE_HOST + "/m/" + MASJID_ID +
+      "intent://" + SHARE_HOST + target +
       "#Intent;scheme=" + SHARE_SCHEME + ";package=" + ANDROID_PKG +
       ";S.browser_fallback_url=" + encodeURIComponent(PLAY_STORE_URL) +
       ";end"

@@ -295,7 +295,11 @@ def masjid_page(
         masjid_id, masjid_svc, search_svc, masjid=masjid
     )
     ctx = build_masjid_share_context(
-        masjid, settings, masjid_id, photo_url=photo_url
+        masjid,
+        settings,
+        masjid_id,
+        photo_url=photo_url,
+        requested_query=request.url.query,
     )
     # Crawlers get a small, redirect-free image from our own endpoint.
     ctx["og_image_url"] = (

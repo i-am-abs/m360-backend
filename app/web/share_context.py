@@ -225,6 +225,7 @@ def build_masjid_share_context(
     settings: Settings,
     requested_id: str,
     photo_url: Optional[str] = None,
+    requested_query: str = "",
 ) -> dict:
     """Context for the public `/m/{id}` landing page.
 
@@ -264,7 +265,8 @@ def build_masjid_share_context(
     )
 
     base = settings.share_web_base_url.rstrip("/")
-    deep_link_url = f"{base}/m/{requested_id}"
+    query = f"?{requested_query}" if requested_query else ""
+    deep_link_url = f"{base}/m/{requested_id}{query}"
     # Play decodes the referrer once; the app then reads `deeplink` and decodes
     # it again, yielding the absolute /m URL on first launch.
     referrer = quote(f"deeplink={quote(deep_link_url, safe='')}", safe="")
